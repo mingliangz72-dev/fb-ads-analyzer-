@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Random Joke Generator",
+  "version": "1.0.0",
+  "description": "Generate random jokes from external APIs with multiple categories and languages",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.api-ninjas.com/*",
+    "https://official-joke-api.appspot.com/*",
+    "https://v2.jokeapi.dev/*"
+  ],
+  "action": {
+    "default_popup": "pages/popup.html",
+    "default_title": "Random Joke Generator"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

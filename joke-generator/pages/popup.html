@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Joke Generator</title>
+  <link rel="stylesheet" href="../styles/popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>😂 Joke Generator</h1>
+      <div class="header-buttons">
+        <button id="historyBtn" class="header-btn" title="View History">📝</button>
+        <button id="favoritesBtn" class="header-btn" title="View Favorites">⭐</button>
+      </div>
+    </header>
+
+    <!-- Settings -->
+    <div class="settings-panel">
+      <div class="setting-group">
+        <label for="categorySelect">Category:</label>
+        <select id="categorySelect">
+          <option value="any">Any</option>
+          <option value="general">General</option>
+          <option value="programming">Programming</option>
+          <option value="knock-knock">Knock Knock</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="apiSelect">API:</label>
+        <select id="apiSelect">
+          <option value="jokesAPI">Jokes API</option>
+          <option value="jokeAPI">Joke API</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="fontSizeSelect">Font Size:</label>
+        <select id="fontSizeSelect">
+          <option value="small">Small</option>
+          <option value="medium">Medium</option>
+          <option value="large">Large</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Joke Display -->
+    <div class="joke-section">
+      <div id="jokeContainer" class="joke-container">
+        <div class="loading">Loading...</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button id="newJokeBtn" class="btn btn-primary">New Joke</button>
+      <button id="copyBtn" class="btn btn-secondary">📋 Copy</button>
+      <button id="shareBtn" class="btn btn-secondary">📤 Share</button>
+      <button id="favoriteBtn" class="btn btn-secondary">♡ Favorite</button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-section">
+      <input type="text" id="searchInput" placeholder="Search jokes..." class="search-input">
+      <button id="searchBtn" class="btn btn-secondary">Search</button>
+    </div>
+
+    <!-- History Panel -->
+    <div id="historyPanel" class="panel" style="display: none;">
+      <div class="panel-header">
+        <h3>📝 History</h3>
+        <button id="clearHistoryBtn" class="btn btn-small btn-danger">Clear</button>
+      </div>
+      <div id="historyList" class="panel-list"></div>
+    </div>
+
+    <!-- Favorites Panel -->
+    <div id="favoritesPanel" class="panel" style="display: none;">
+      <div class="panel-header">
+        <h3>⭐ Favorites</h3>
+      </div>
+      <div id="favoritesList" class="panel-list"></div>
+    </div>
+  </div>
+
+  <script src="../src/popup.js"></script>
+</body>
+</html>
