@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook Ads Manager 分析助手",
+  "version": "1.0.0",
+  "description": "在 Facebook Ads Manager 中提供数据分析、异常检测和优化建议",
+  "permissions": [
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://business.facebook.com/*",
+    "https://www.facebook.com/*"
+  ],
+  "action": {
+    "default_popup": "pages/popup.html",
+    "default_title": "Ads 分析助手"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://business.facebook.com/*",
+        "https://www.facebook.com/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "css": [
+        "styles/panel.css"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

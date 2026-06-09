@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ads 分析助手</title>
+  <link rel="stylesheet" href="../styles/popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>📊 Ads 分析助手</h1>
+      <button id="refreshBtn" class="btn-icon" title="刷新数据">
+        🔄
+      </button>
+    </header>
+
+    <div id="errorContainer" class="error-message" style="display: none;"></div>
+
+    <!-- 数据摘要 -->
+    <section class="section">
+      <h2>📈 数据摘要</h2>
+      <div id="summary" class="summary-grid">
+        <div class="loading">加载中...</div>
+      </div>
+    </section>
+
+    <!-- 异常提示 -->
+    <section class="section">
+      <h2>⚠️ 异常提示</h2>
+      <div id="alerts" class="alerts-container">
+        <div class="loading">加载中...</div>
+      </div>
+    </section>
+
+    <!-- 广告数据表 -->
+    <section class="section">
+      <h2>📋 广告明细</h2>
+      <div class="table-wrapper">
+        <table id="adsTable" class="ads-table">
+          <thead>
+            <tr>
+              <th>广告名称</th>
+              <th>展示</th>
+              <th>点击</th>
+              <th>花费</th>
+              <th>转化</th>
+              <th>CTR</th>
+              <th>CPC</th>
+              <th>CPA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="8" class="loading">加载中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 优化建议 -->
+    <section class="section">
+      <h2>💡 优化建议</h2>
+      <div id="recommendations" class="recommendations-container">
+        <div class="loading">加载中...</div>
+      </div>
+    </section>
+
+    <!-- ROAS 计算 -->
+    <section class="section">
+      <h2>🧮 ROAS/ROI 计算</h2>
+      <button id="calculateBtn" class="btn btn-primary btn-block">计算 ROAS/ROI</button>
+    </section>
+
+    <!-- 导出功能 -->
+    <section class="section">
+      <h2>💾 导出数据</h2>
+      <div class="button-group">
+        <button id="exportCSVBtn" class="btn btn-secondary">导出 CSV</button>
+        <button id="exportJSONBtn" class="btn btn-secondary">导出 JSON</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2024 Facebook Ads Manager 分析助手</p>
+      <p>仅用于数据读取和分析，不修改任何广告账户数据</p>
+    </footer>
+  </div>
+
+  <!-- 脚本加载 -->
+  <script src="../src/calculator.js"></script>
+  <script src="../src/exporter.js"></script>
+  <script src="../src/utils.js"></script>
+  <script src="../src/panel.js"></script>
+</body>
+</html>
