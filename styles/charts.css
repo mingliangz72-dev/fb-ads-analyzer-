@@ -1,0 +1,271 @@
+/* 图表和可视化样式 */
+
+.charts-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.chart-wrapper {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.chart-wrapper h3 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  color: #333;
+  border-bottom: 2px solid #1877f2;
+  padding-bottom: 10px;
+}
+
+.chart-wrapper canvas {
+  max-height: 300px;
+}
+
+/* 告警容器 */
+.alerts-container {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.alerts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ff6b6b;
+  padding-bottom: 10px;
+}
+
+.alerts-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.alert-stats {
+  display: flex;
+  gap: 15px;
+}
+
+.alert-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.alert-stat .number {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1877f2;
+}
+
+.alert-stat .label {
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+/* 单个告警 */
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border-left: 4px solid;
+  background: #f5f6fa;
+}
+
+.alert-item.critical {
+  border-left-color: #d9534f;
+  background: #ffebee;
+}
+
+.alert-item.high {
+  border-left-color: #ff6b6b;
+  background: #ffe0e0;
+}
+
+.alert-item.medium {
+  border-left-color: #f0ad4e;
+  background: #fff3cd;
+}
+
+.alert-item.low {
+  border-left-color: #5bc0de;
+  background: #d1ecf1;
+}
+
+.alert-icon {
+  font-size: 24px;
+  margin-right: 12px;
+  min-width: 30px;
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-title {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.alert-message {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.alert-time {
+  font-size: 11px;
+  color: #999;
+}
+
+.alert-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: 12px;
+}
+
+.alert-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.alert-btn:hover {
+  background: #f0f0f0;
+}
+
+.alert-btn.dismiss {
+  background: #d9534f;
+  color: white;
+  border-color: #d9534f;
+}
+
+.alert-btn.dismiss:hover {
+  background: #c9423f;
+}
+
+/* 异常检测 */
+.anomaly-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.anomaly-table thead {
+  background: #f5f6fa;
+}
+
+.anomaly-table th,
+.anomaly-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 13px;
+}
+
+.anomaly-table th {
+  font-weight: 600;
+  color: #333;
+}
+
+.anomaly-table tr:hover {
+  background: #f9f9f9;
+}
+
+.anomaly-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.anomaly-badge.critical {
+  background: #ffebee;
+  color: #d9534f;
+}
+
+.anomaly-badge.high {
+  background: #ffe0e0;
+  color: #ff6b6b;
+}
+
+.anomaly-badge.medium {
+  background: #fff3cd;
+  color: #f0ad4e;
+}
+
+.anomaly-badge.low {
+  background: #d1ecf1;
+  color: #5bc0de;
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+  .charts-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 动画 */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-item {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* 高亮样式 */
+.fb-ads-highlight {
+  position: relative;
+}
+
+.fb-ads-highlight.highlight-critical {
+  background-color: #ffebee !important;
+  border-left: 4px solid #d9534f;
+}
+
+.fb-ads-highlight.highlight-high {
+  background-color: #ffe0e0 !important;
+  border-left: 4px solid #ff6b6b;
+}
+
+.fb-ads-highlight.highlight-medium {
+  background-color: #fff3cd !important;
+  border-left: 4px solid #f0ad4e;
+}
+
+.fb-ads-highlight.highlight-low {
+  background-color: #d1ecf1 !important;
+  border-left: 4px solid #5bc0de;
+}

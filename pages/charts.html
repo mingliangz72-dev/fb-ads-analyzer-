@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook Ads - Data Visualization</title>
+  <link rel="stylesheet" href="../styles/popup.css">
+  <link rel="stylesheet" href="../styles/charts.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>📊 Ads Analytics</h1>
+      <div class="header-buttons">
+        <button id="refreshBtn" class="header-btn" title="Refresh Data">🔄</button>
+        <button id="exportBtn" class="header-btn" title="Export Report">💾</button>
+      </div>
+    </header>
+
+    <div id="errorContainer" class="error-message" style="display: none;"></div>
+
+    <!-- Data Summary -->
+    <section class="section">
+      <h2>📈 Data Summary</h2>
+      <div id="summary" class="summary-grid">
+        <div class="loading">Loading...</div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <div class="charts-container">
+      <div class="chart-wrapper">
+        <h3>Bar Chart: Spend vs Clicks vs Conversions</h3>
+        <canvas id="barChartContainer"></canvas>
+      </div>
+
+      <div class="chart-wrapper">
+        <h3>Line Chart: CTR & CPC Trends</h3>
+        <canvas id="lineChartContainer"></canvas>
+      </div>
+
+      <div class="chart-wrapper">
+        <h3>Pie Chart: Spend Distribution</h3>
+        <canvas id="pieChartContainer"></canvas>
+      </div>
+
+      <div class="chart-wrapper">
+        <h3>Scatter: Spend vs Conversion Rate</h3>
+        <canvas id="scatterChartContainer"></canvas>
+      </div>
+    </div>
+
+    <!-- Alerts Section -->
+    <section class="section">
+      <h2>⚠️ Alerts & Anomalies</h2>
+      <div class="alerts-container">
+        <div class="alerts-header">
+          <h3>Active Alerts</h3>
+          <div class="alert-stats">
+            <div class="alert-stat">
+              <span class="number" id="totalAlerts">0</span>
+              <span class="label">Total</span>
+            </div>
+            <div class="alert-stat">
+              <span class="number" id="criticalAlerts" style="color: #d9534f;">0</span>
+              <span class="label">Critical</span>
+            </div>
+            <div class="alert-stat">
+              <span class="number" id="highAlerts" style="color: #ff6b6b;">0</span>
+              <span class="label">High</span>
+            </div>
+          </div>
+        </div>
+        <div id="alertsList" class="alerts-list">
+          <p class="empty-message">No alerts at the moment</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anomalies Table -->
+    <section class="section">
+      <h2>🔍 Detailed Anomalies</h2>
+      <div class="table-wrapper">
+        <table class="anomaly-table">
+          <thead>
+            <tr>
+              <th>Ad Name</th>
+              <th>Severity</th>
+              <th>Type</th>
+              <th>Value</th>
+              <th>Benchmark</th>
+              <th>Message</th>
+            </tr>
+          </thead>
+          <tbody id="anomaliesTableBody">
+            <tr><td colspan="6" class="loading">Loading anomalies...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="../lib/chart.min.js"></script>
+  <script src="../src/data-parser.js"></script>
+  <script src="../src/chart-visualizer.js"></script>
+  <script src="../src/anomaly-detector.js"></script>
+  <script src="../src/alert-system.js"></script>
+  <script src="../src/charts-page.js"></script>
+</body>
+</html>
